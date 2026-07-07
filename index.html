@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>redirecting...</title>
+</head>
+<body style="background:#000;color:#888;font-family:monospace;">
+<p id="status">redirecting...</p>
+<script>
+fetch('url.txt?t=' + Date.now())
+  .then(r => r.text())
+  .then(url => {
+    url = url.trim();
+    if (url) {
+      document.getElementById('status').innerText = 'going to ' + url;
+      window.location.href = url;
+    } else {
+      document.getElementById('status').innerText = 'no active tunnel :(';
+    }
+  })
+  .catch(() => {
+    document.getElementById('status').innerText = 'error fetching url';
+  });
+</script>
+</body>
+</html>
